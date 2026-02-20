@@ -138,6 +138,15 @@ export const duas = {
   },
 };
 
+// ─── Phase Logic ────────────────────────────────────────────────
+export type Phase = "rahmat" | "magfirat" | "najat";
+
+export function getRamadanPhase(day: number): Phase {
+  if (day <= 10) return "rahmat";
+  if (day <= 20) return "magfirat";
+  return "najat";
+}
+
 // ─── Daily prayers ───────────────────────────────────────────────
 export const prayers = [
   { id: "fajr", nameEn: "Fajr", nameBn: "ফজর", emoji: "🌅" },
@@ -175,6 +184,9 @@ export const translations = {
     completed: "Completed",
     ramadanNotStarted: "Ramadan has not started yet",
     ramadanEnded: "Ramadan has ended",
+    rahmat: "Rahmat",
+    magfirat: "Magfirat",
+    najat: "Najat",
   },
   bn: {
     title: "রমজান সময়সূচী ২০২৬",
@@ -202,6 +214,9 @@ export const translations = {
     completed: "সম্পন্ন",
     ramadanNotStarted: "রমজান এখনো শুরু হয়নি",
     ramadanEnded: "রমজান শেষ হয়েছে",
+    rahmat: "রহমত",
+    magfirat: "মাগফিরাত",
+    najat: "নাজাত",
   },
 };
 

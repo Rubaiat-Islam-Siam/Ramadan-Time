@@ -46,6 +46,7 @@ export default function ScheduleTable({ schedule, todayRoza, lang }: ScheduleTab
                     <tr className="bg-navy-800/80 text-gold-400">
                         <th className="py-3 px-4 text-left font-semibold">#</th>
                         <th className="py-3 px-4 text-left font-semibold">{t.date}</th>
+                        <th className="py-3 px-4 text-center font-semibold">Phase</th>
                         <th className="py-3 px-4 text-center font-semibold">🌙 {t.sehri}</th>
                         <th className="py-3 px-4 text-center font-semibold">🌅 {t.iftar}</th>
                     </tr>
@@ -70,6 +71,14 @@ export default function ScheduleTable({ schedule, todayRoza, lang }: ScheduleTab
                                     )}
                                 </td>
                                 <td className="py-3 px-4 text-slate-300">{formatDate(day.date, lang)}</td>
+                                <td className="py-3 px-4 text-center">
+                                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${day.day <= 10 ? "bg-emerald-500/20 text-emerald-400" :
+                                        day.day <= 20 ? "bg-gold-500/20 text-gold-400" :
+                                            "bg-rose-500/20 text-rose-400"
+                                        }`}>
+                                        {t[day.day <= 10 ? "rahmat" : day.day <= 20 ? "magfirat" : "najat"]}
+                                    </span>
+                                </td>
                                 <td className="py-3 px-4 text-center font-mono text-emerald-400">
                                     {formatTime12(day.sehri, lang)}
                                 </td>

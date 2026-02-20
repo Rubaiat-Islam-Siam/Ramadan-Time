@@ -6,6 +6,7 @@ import {
   getTodayRoza,
   translations,
   divisions,
+  getRamadanPhase,
   type Division,
   type Lang,
 } from "./data/ramadanData";
@@ -81,6 +82,9 @@ export default function Home() {
               <div className="text-center mb-6">
                 <div className="inline-flex items-center gap-2 bg-gold-500/15 text-gold-400 px-4 py-1.5 rounded-full text-sm font-semibold mb-3">
                   {lang === "bn" ? divInfo.nameBn : divInfo.nameEn}
+                </div>
+                <div className="text-emerald-400 text-sm font-bold uppercase tracking-widest mb-1">
+                  {t[getRamadanPhase(todayRoza)]}
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white">
                   {t.roza} #{lang === "bn" ? toBn(todayRoza) : todayRoza}
